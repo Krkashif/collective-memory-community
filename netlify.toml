@@ -1,0 +1,13 @@
+[build]
+  publish = "."
+[build.environment]
+  # The Supabase URL and anon key are public, browser-side values that index.html embeds on purpose.
+  # Exclude only these two from secrets scanning. Never put AI_API_KEY in the code.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_ANON_KEY"
+[functions]
+  directory = "netlify/functions"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
